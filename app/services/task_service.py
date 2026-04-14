@@ -1,9 +1,27 @@
 # services/task_service.py
+"""
+Task Service Module
+
+This module contains the business logic for managing tasks.
+It provides CRUD operations for tasks including create, read, update, and delete.
+"""
+
 from sqlalchemy.orm import Session
 from models import Task
 from schemas import TaskCreate
 
 def create_task(db: Session, task: TaskCreate, user_id: str):
+    """
+    Create a new task for a specific user.
+    
+    Args:
+        db (Session): Database session
+        task (TaskCreate): Task data to create
+        user_id (str): ID of the user creating the task
+        
+    Returns:
+        Task: The created task object with database ID
+    """
     db_task = Task(
         user_id=user_id,
         description=task.description,
@@ -27,5 +45,5 @@ def delete_task(db:session, user_id : str, task_id : int):
     if task:
         db.delete(task)
         db.commit()
-        
+
 
