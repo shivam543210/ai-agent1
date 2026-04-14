@@ -47,7 +47,18 @@ def get_tasks(db: Session, user_id: str):
     """
     return db.query(Task).filter(Task.user_id == user_id).all()
 
-def get_task(db;session, user_id : str, task_id : int):
+def get_task(db: Session, user_id: str, task_id: int):
+    """
+    Retrieve a specific task by ID for a user.
+    
+    Args:
+        db (Session): Database session
+        user_id (str): ID of the user
+        task_id (int): ID of the task to retrieve
+        
+    Returns:
+        Task: The task object if found, None otherwise
+    """
     return db.query(Task).filter(Task.id==task_id, Task.user_id == user_id, ).first()
 
 def delete_task(db:session, user_id : str, task_id : int):
