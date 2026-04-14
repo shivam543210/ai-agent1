@@ -61,7 +61,18 @@ def get_task(db: Session, user_id: str, task_id: int):
     """
     return db.query(Task).filter(Task.id==task_id, Task.user_id == user_id, ).first()
 
-def delete_task(db:session, user_id : str, task_id : int):
+def delete_task(db: Session, user_id: str, task_id: int):
+    """
+    Delete a specific task for a user.
+    
+    Args:
+        db (Session): Database session
+        user_id (str): ID of the user
+        task_id (int): ID of the task to delete
+        
+    Returns:
+        bool: True if task was deleted, False if task not found
+    """
     task = db.query(Task).filter(Task.id==task_id, Task.user_id==user_id).first()
     if task:
         db.delete(task)
