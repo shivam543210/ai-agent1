@@ -34,7 +34,17 @@ def create_task(db: Session, task: TaskCreate, user_id: str):
     db.refresh(db_task)
     return db_task
 
-def get_tasks(db:session , user_id : str):
+def get_tasks(db: Session, user_id: str):
+    """
+    Retrieve all tasks for a specific user.
+    
+    Args:
+        db (Session): Database session
+        user_id (str): ID of the user whose tasks to retrieve
+        
+    Returns:
+        list: List of all tasks for the user
+    """
     return db.query(Task).filter(Task.user_id == user_id).all()
 
 def get_task(db;session, user_id : str, task_id : int):
